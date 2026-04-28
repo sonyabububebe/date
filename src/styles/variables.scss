@@ -1,0 +1,65 @@
+// ==================== ШРИФТЫ ====================
+$font-pt-sans: "PT Sans", sans-serif;
+$font-bebas-neue: "Bebas Neue", cursive;
+
+// ==================== РАЗМЕРЫ DESKTOP (1920x1080) ====================
+// Основные размеры из дизайна
+$desktop-width: 1920px;
+$desktop-height: 1080px;
+
+// Размеры заголовка
+$desktop-title-font-size: 48px; // Размер шрифта "Исторические даты"
+$desktop-title-line-height: 56px;
+$desktop-title-margin-bottom: 80px;
+
+// Размеры года (2015, 2022)
+$desktop-year-font-size: 280px; // РАЗМЕР ГОДА - Bebas Neue
+$desktop-year-line-height: 280px;
+$desktop-year-gap: 60px; // Отступ между годами
+
+// Размеры круга
+$desktop-circle-diameter: 680px; // ДИАМЕТР КРУГА
+$desktop-circle-border-width: 1px;
+$desktop-circle-dot-size: 8px; // Размер точек на круге
+
+// Размеры слайдера
+$desktop-slider-item-width: 360px; // Ширина одного слайда
+$desktop-slider-gap: 40px; // Отступ между слайдами
+
+// Размеры навигации
+$desktop-nav-btn-size: 48px; // Размер кнопок навигации
+$desktop-nav-dot-size: 8px; // Размер точек пагинации
+
+// ==================== РАЗМЕРЫ MOBILE (320x568) ====================
+$mobile-width: 320px;
+$mobile-height: 568px;
+
+// Размеры заголовка (mobile)
+$mobile-title-font-size: 28px;
+$mobile-title-line-height: 32px;
+$mobile-title-margin-bottom: 40px;
+
+// Размеры года (mobile)
+$mobile-year-font-size: 80px; // РАЗМЕР ГОДА на мобильном
+$mobile-year-line-height: 80px;
+$mobile-year-gap: 20px;
+
+// Размеры круга (mobile)
+$mobile-circle-diameter: 280px; // ДИАМЕТР КРУГА на мобильном
+$mobile-circle-dot-size: 6px;
+
+// Размеры слайдера (mobile)
+$mobile-slider-item-width: 260px;
+$mobile-slider-gap: 20px;
+
+// ==================== ЦВЕТА ====================
+$color-blue: #5b6cff; // Синий цвет (2015)
+$color-pink: #ff6baf; // Розовый цвет (2022)
+$color-text-dark: #2d3748; // Темный текст
+$color-text-light: #a0aec0; // Светлый текст
+$color-border: #e2e8f0; // Границы
+$color-bg: #f7fafc; // Фон
+
+// ==================== BREAKPOINTS ====================
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 480px;
