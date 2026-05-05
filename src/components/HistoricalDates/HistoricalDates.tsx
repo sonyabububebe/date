@@ -1,208 +1,164 @@
-import React, { useState, useRef, useCallback, useEffect } from 'react';
+import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { FreeMode, Mousewheel, Navigation } from 'swiper/modules';
 import gsap from 'gsap';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import 'swiper/css/navigation';
-import './HistoricalDates.scss';
+import './HistoricalDatesAlt.scss';
 import { TimePeriod, HistoricalDatesProps } from './types';
 
-const HistoricalDates: React.FC<HistoricalDatesProps> = ({ periods }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isRotating, setIsRotating] = useState(false);
-  const [showArrows, setShowArrows] = useState(false);
-  const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
+// Хук для плавной смены цифр (odometer-эффект)
+const useOdometer = (initial: number) => {
+  const [value, setValue] = useState(initial);
+  const tickRef = useRef<number | null>(null);
 
-  // Для анимации больших годов
-  const [displayedStartYear, setDisplayedStartYear] = useState(periods[0]?.startYear || 0);
-  const [displayedEndYear, setDisplayedEndYear] = useState(periods[0]?.endYear || 0);
-  const startYearAnimationRef = useRef<number | null>(null);
-  const endYearAnimationRef = useRef<number | null>(null);
+  const setTarget = useCallback((target: number) => {
+    if (tickRef.current) clearInterval(tickRef.current);
+    const diff = target - value;
+    const step = diff > 0 ? 1 : -1;
+    let current = value;
 
-  const circleRef = useRef<HTMLDivElement>(null);
-  const categoryRef = useRef<HTMLDivElement>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const swiperRef = useRef<any>(null);
-
-  const totalPoints = periods.length;
-  const angleStep = 360 / totalPoints;
-  const fixedIndicatorAngle = 0;
-
-  // Функция смены года
-  const animateYearChange = useCallback((
-    from: number,
-    to: number,
-    setter: React.Dispatch<React.SetStateAction<number>>,
-    type: 'start' | 'end'
-  ) => {
-    const animRef = type === 'start' ? startYearAnimationRef : endYearAnimationRef;
-
-    if (animRef.current) {
-      clearInterval(animRef.current);
-    }
-
-    if (from === to) return;
-
-    const step = from < to ? 1 : -1;
-    let current = from;
-    const diff = Math.abs(to - from);
-    const interval = 1200 / diff;
-
-    animRef.current = window.setInterval(() => {
+    tickRef.current = window.setInterval(() => {
       current += step;
-      setter(current);
-
-      if (current === to) {
-        if (animRef.current) {
-          clearInterval(animRef.current);
-          animRef.current = null;
-        }
+      setValue(current);
+      if (current === target) {
+        if (tickRef.current) clearInterval(tickRef.current);
       }
-    }, 30);
+    }, 35);
+  }, [value]);
 
+  useEffect(() => () => {
+    if (tickRef.current) clearInterval(tickRef.current);
   }, []);
 
-  // Эффект для анимации годов
+  return { value, setTarget };
+};
 
+// Хук для управления вращением и координатами точек
+const useOrbitNav = (count: number, anchorAngle: number) => {
+  const circleEl = useRef<HTMLDivElement>(null);
+  const [currentIndex, setCurrent] = useState(0);
+  const arcStep = 360 / count;
 
-  const checkArrows = useCallback((swiper: any) => {
-    if (swiper) {
-      const hasOverflow = swiper.width < swiper.slidesSizesGrid.reduce((a: number, b: number) => a + b, 0);
-      setShowArrows(hasOverflow);
-    }
-  }, []);
-
-  const getTargetRotation = useCallback((targetIndex: number) => {
-    const pointStartAngle = targetIndex * angleStep;
-    return fixedIndicatorAngle - pointStartAngle;
-  }, [angleStep]);
-
-  const switchToIndex = useCallback((newIndex: number) => {
-    if (isRotating || newIndex === activeIndex) return;
-
-    setIsRotating(true);
-
-    const newPeriod = periods[newIndex];
-  if (newPeriod) {
-    animateYearChange(displayedStartYear, newPeriod.startYear, setDisplayedStartYear, 'start');
-    animateYearChange(displayedEndYear, newPeriod.endYear, setDisplayedEndYear, 'end');
-  }
-
-    gsap.to(categoryRef.current, {
-      opacity: 0,
-      y: 15,
-      duration: 0.3,
-      ease: 'power2.in'
-    });
-
-    gsap.to(sliderRef.current, {
-      opacity: 0,
-      y: 15,
-      duration: 0.3,
-      ease: 'power2.in'
-    });
-
-    const rotation = getTargetRotation(newIndex);
-
-    gsap.to(circleRef.current, {
-      rotation: rotation,
-      duration: 1.2,
-      ease: 'power2.inOut',
-      onComplete: () => {
-        setActiveIndex(newIndex);
-        setIsRotating(false);
-
-        gsap.fromTo(categoryRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
-        );
-
-        gsap.fromTo(sliderRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
-        );
-      }
-    });
-  }, [activeIndex, isRotating, getTargetRotation]);
-
-  const handlePrev = () => {
-    const prev = activeIndex - 1 >= 0 ? activeIndex - 1 : totalPoints - 1;
-    switchToIndex(prev);
-  };
-
-  const handleNext = () => {
-    const next = activeIndex + 1 < totalPoints ? activeIndex + 1 : 0;
-    switchToIndex(next);
-  };
-
-  const getDotPosition = (index: number) => {
+  const getPointCoords = (idx: number) => {
+    const rad = (idx * arcStep - 90) * (Math.PI / 180);
     const radius = 265;
-    const angleRad = (index * angleStep - 60) * (Math.PI / 180);
-
-    const x = 265 + Math.cos(angleRad) * radius;
-    const y = 265 + Math.sin(angleRad) * radius;
-    return { x, y };
+    return {
+      x: radius + Math.cos(rad) * radius,
+      y: radius + Math.sin(rad) * radius
+    };
   };
 
-  const currentPeriod = periods[activeIndex];
+  const spinTo = useCallback((idx: number) => {
+    if (idx === currentIndex || !circleEl.current) return;
+    const targetDeg = anchorAngle - (idx * arcStep);
+    gsap.to(circleEl.current, {
+      rotation: targetDeg,
+      duration: 1.15,
+      ease: 'power2.inOut'
+    });
+    setCurrent(idx);
+  }, [currentIndex, anchorAngle, arcStep]);
 
+  return { circleEl, currentIndex, spinTo, getPointCoords, arcStep };
+};
 
+const HistoricalDatesAlt: React.FC<HistoricalDatesProps> = ({ periods }) => {
+  const startOdo = useOdometer(periods[0].startYear);
+  const endOdo = useOdometer(periods[0].endYear);
+  const orbit = useOrbitNav(periods.length, 60);
+
+  const [locked, setLocked] = useState(false);
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const swiperInst = useRef<any>(null);
+  const textBlock = useRef<HTMLDivElement>(null);
+
+  // Обновляем одометры при смене периода
+  useEffect(() => {
+    const p = periods[orbit.currentIndex];
+    startOdo.setTarget(p.startYear);
+    endOdo.setTarget(p.endYear);
+  }, [orbit.currentIndex, periods]);
+
+  const handlePeriodSwitch = useCallback((newIdx: number) => {
+    if (locked || newIdx === orbit.currentIndex) return;
+    setLocked(true);
+
+    // Скрываем контент
+    gsap.to(textBlock.current, {
+      opacity: 0,
+      y: 18,
+      duration: 0.25,
+      ease: 'power1.in'
+    });
+
+    // Запускаем вращение
+    orbit.spinTo(newIdx);
+
+    // Возвращаем контент после завершения анимации круга
+    setTimeout(() => {
+      gsap.fromTo(textBlock.current,
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+      );
+      setLocked(false);
+    }, 1150);
+  }, [locked, orbit]);
+
+  const navLeft = () => {
+    const prev = orbit.currentIndex - 1 >= 0 ? orbit.currentIndex - 1 : periods.length - 1;
+    handlePeriodSwitch(prev);
+  };
+
+  const navRight = () => {
+    const next = orbit.currentIndex + 1 < periods.length ? orbit.currentIndex + 1 : 0;
+    handlePeriodSwitch(next);
+  };
+
+  const slideForward = () => swiperInst.current?.slideNext();
+  const slideBackward = () => swiperInst.current?.slidePrev();
+
+  const activePeriod = periods[orbit.currentIndex];
 
   return (
-    <div className="historical-dates">
-      <div className="historical-dates__wrapper">
-        <div className="lines">
-          <div className="left-vertical-line">
-          </div>
-          <div className="middle-vertical-line">
-          </div>
-          <div className="right-vertical-line">
-          </div>
-          <div className="horizontal-line">
-          </div>
-        </div>
-        <div className="historical-dates__header">
-          <h2 className="historical-dates__main-title">Исторические даты</h2>
+    <div className="alt-historical-dates">
+      <div className="alt-historical-dates__container">
+
+        <div className="alt-historical-dates__topbar">
+          <h2 className="alt-historical-dates__heading">Исторические даты</h2>
         </div>
 
-        <div className="historical-dates__main-stage">
-
-          <div className="historical-dates__big-years">
-            <span className="historical-dates__year-start">{displayedStartYear}</span>
-            <span className="historical-dates__year-end">{displayedEndYear}</span>
+        <div className="alt-historical-dates__stage">
+          <div className="alt-historical-dates__year-display">
+            <span className="alt-historical-dates__year-start">{startOdo.value}</span>
+            <span className="alt-historical-dates__year-end">{endOdo.value}</span>
           </div>
 
-          <div className="historical-dates__circle-container">
-            <div className="historical-dates__circle" ref={circleRef}>
-              {periods.map((period, idx: number) => {
-                const pos = getDotPosition(idx);
-                const isHovered = hoveredPoint === idx;
-                const isActive = activeIndex === idx;
+          <div className="alt-historical-dates__orbit-ring">
+            <div className="alt-historical-dates__orbit-track" ref={orbit.circleEl}>
+              {periods.map((item, i) => {
+                const coords = orbit.getPointCoords(i);
+                const isHover = hoverIdx === i;
+                const isActive = orbit.currentIndex === i;
 
                 return (
                   <div
-                    key={period.id}
-                    className="historical-dates__dot-wrapper"
-                    style={{
-                      left: pos.x,
-                      top: pos.y,
-                    }}
-                    onMouseEnter={() => setHoveredPoint(idx)}
-                    onMouseLeave={() => setHoveredPoint(null)}
-                    onClick={() => switchToIndex(idx)}
+                    key={item.id}
+                    className="alt-historical-dates__orbit-node"
+                    style={{ left: coords.x, top: coords.y }}
+                    onMouseEnter={() => setHoverIdx(i)}
+                    onMouseLeave={() => setHoverIdx(null)}
+                    onClick={() => handlePeriodSwitch(i)}
                   >
                     <div
-                      className="historical-dates__dot"
-                      style={{
-                        opacity: (isHovered || isActive) ? 0 : 1,
-                      }}
+                      className="alt-historical-dates__orbit-dot"
+                      style={{ opacity: (isHover || isActive) ? 0 : 1 }}
                     />
-
-                    {(isHovered || isActive) && (
-                      <div className="historical-dates__hover-circle" >
-                        <span className="historical-dates__hover-number" style={{transform: `rotate(${idx * angleStep - 0}deg)`}}>
-                          {String(idx + 1).padStart(2, '0')}
+                    {(isHover || isActive) && (
+                      <div className="alt-historical-dates__orbit-badge">
+                        <span className="alt-historical-dates__orbit-badge-text">
+                          {String(i + 1).padStart(2, '0')}
                         </span>
                       </div>
                     )}
@@ -212,60 +168,53 @@ const HistoricalDates: React.FC<HistoricalDatesProps> = ({ periods }) => {
             </div>
           </div>
 
-          <div className="historical-dates__category-title" ref={categoryRef}>
-            {currentPeriod?.title}
+          <div className="alt-historical-dates__category-label" ref={textBlock}>
+            {activePeriod?.title}
           </div>
-
         </div>
 
-        <div className="historical-dates__bottom-panel">
-
-          <div className="historical-dates__nav-row">
-            <div className="historical-dates__counter">
-              {String(activeIndex + 1).padStart(2, '0')}/{String(totalPoints).padStart(2, '0')}
-            </div>
-            <div className="historical-dates__arrows">
-              <button className="historical-dates__arrow" onClick={handlePrev} disabled={isRotating}>←</button>
-              <button className="historical-dates__arrow" onClick={handleNext} disabled={isRotating}>→</button>
+        <div className="alt-historical-dates__controls">
+          <div className="alt-historical-dates__pagination">
+            <span className="alt-historical-dates__page-count">
+              {String(orbit.currentIndex + 1).padStart(2, '0')}/{String(periods.length).padStart(2, '0')}
+            </span>
+            <div className="alt-historical-dates__page-arrows">
+              <button className="alt-historical-dates__arrow-btn" onClick={navLeft} disabled={locked}>←</button>
+              <button className="alt-historical-dates__arrow-btn" onClick={navRight} disabled={locked}>→</button>
             </div>
           </div>
 
-          <div className="historical-dates__swiper-wrapper" ref={sliderRef}>
-            {currentPeriod && (
+          <div className="alt-historical-dates__timeline-track" ref={textBlock}>
+            {activePeriod && (
               <Swiper
+                ref={swiperInst}
                 modules={[FreeMode, Mousewheel, Navigation]}
                 freeMode={true}
                 mousewheel={{ forceToAxis: true }}
                 slidesPerView="auto"
                 spaceBetween={60}
                 navigation={{
-                  nextEl: '.swiper-btn-next',
-                  prevEl: '.swiper-btn-prev',
+                  nextEl: '.alt-swiper-next',
+                  prevEl: '.alt-swiper-prev',
                 }}
-                className="historical-dates__swiper"
-                onSwiper={(swiper: any) => {
-                  swiperRef.current = swiper;
-                  checkArrows(swiper);
-                }}
-                onResize={(swiper: any) => checkArrows(swiper)}
-                onSlideChange={(swiper: any) => checkArrows(swiper)}
+                className="alt-historical-dates__swiper"
+                onSwiper={(sw) => { swiperInst.current = sw; }}
               >
-                {currentPeriod.events.map((event, idx: number) => (
-                  <SwiperSlide key={idx} className="historical-dates__slide">
-                    <div className="slide-year">{event.year}</div>
-                    {event.date && <div className="slide-date">{event.date}</div>}
-                    <div className="slide-desc">{event.description}</div>
+                {activePeriod.events.map((ev, i) => (
+                  <SwiperSlide key={i} className="alt-historical-dates__slide">
+                    <div className="alt-slide-year">{ev.year}</div>
+                    {ev.date && <div className="alt-slide-date">{ev.date}</div>}
+                    <div className="alt-slide-desc">{ev.description}</div>
                   </SwiperSlide>
                 ))}
 
-                
+                <div className="alt-swiper-controls">
+                  <button className="alt-swiper-prev">←</button>
+                  <button className="alt-swiper-next">→</button>
+                </div>
               </Swiper>
             )}
           </div>
-          <div className={`swiper-nav-custom ${showArrows ? 'swiper-nav-custom--visible' : ''}`}>
-                  <button className="swiper-btn-prev">←</button>
-                  <button className="swiper-btn-next">→</button>
-                </div>
         </div>
 
       </div>
@@ -273,4 +222,4 @@ const HistoricalDates: React.FC<HistoricalDatesProps> = ({ periods }) => {
   );
 };
 
-export default HistoricalDates;
+export default HistoricalDatesAlt;

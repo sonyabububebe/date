@@ -1,0 +1,448 @@
+
+.alt-historical-dates {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #F7FAFC;
+  font-family: 'PT Sans', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+.alt-historical-dates__container {
+  max-width: 1920px;
+  margin: 0 auto;
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/*ЛИНИИ НА ЗАДНЕМ ПЛАНЕ*/
+.alt-lines {
+  position: absolute;
+  width: 80%;
+  height: 100%;
+}
+.alt-left-vertical-line{
+  &::before {
+    content: '';
+    position: absolute;
+    left: 320px;
+    width: 2px;
+    z-index: 10;
+    height: 1080px;
+    background: rgba(61, 61, 61, 0.12);
+  }
+}
+.alt-middle-vertical-line{
+  &::before {
+    content: '';
+    position: absolute;
+    left: 1040px;
+    width: 2px;
+    height: 1080px;
+    background: rgba(61, 61, 61, 0.12);
+    z-index: 1;
+  }
+}
+.alt-right-vertical-line{
+  &::before {
+    content: '';
+    position: absolute;
+    left: 1760px;
+    width: 2px;
+    height: 1080px;
+    background: rgba(61, 61, 61, 0.12);
+    z-index: 10;
+  }
+}
+.alt-horizontal-line{
+  &::before {
+    content: '';
+    position: absolute;
+    left: 320px;
+    top: 491px;
+    width: 1440px;
+    height: 2px;
+    background: rgba(61, 61, 61, 0.12);
+  }
+}
+/*ЗАГОЛОВОК "Исторические даты" */
+.alt-historical-dates__topbar {
+  padding: 0px 0 0 322px;
+  z-index: 1;
+}
+.alt-historical-dates__heading {
+  font-size: 56px;
+  font-weight: 700;
+  color: #42567A;;
+  margin-top: 177px;
+  position: relative;
+  padding-left: 78px;
+  width: 400px;
+  line-height: 120%;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 4px;
+    height: 120px;
+    background: linear-gradient(180deg, #5B6CFF 0%, #FF6BAF 100%);
+  }
+}
+/* ГЛАВНАЯ СЦЕНА (Центр) */
+.alt-historical-dates__stage {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alt-historical-dates__year-display {
+  position: absolute;
+  top: 22%;
+  margin-left: 1100px;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 85px;
+  pointer-events: none;
+}
+.alt-historical-dates__year-start,
+.alt-historical-dates__year-end {
+  font-family: 'PT Sans', sans-serif;
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.alt-historical-dates__year-start { color: #5B6CFF; }
+.alt-historical-dates__year-end { color: #FF6BAF; }
+
+.alt-historical-dates__orbit-ring {
+  position: absolute;
+  left: 772px;
+  width: 530px;
+  height: 530px;
+  z-index: 2;
+  top: -85px;
+}
+.alt-historical-dates__orbit-track {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #D0D5E0;
+  border-radius: 50%;
+  position: relative;
+}
+.alt-historical-dates__orbit-node {
+  position: absolute;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.alt-historical-dates__orbit-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #42567A;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  &:hover {
+    background-color: #5B6CFF;
+  }
+}
+.alt-historical-dates__orbit-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  background-color: #FFFFFF;
+  border: 1px solid #42567A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: alt-scaleIn 0.3s ease;
+  z-index: 10;
+}
+.alt-historical-dates__orbit-badge-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: #42567A;
+}
+@keyframes alt-scaleIn {
+  from {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+.alt-historical-dates__category-label {
+  position: absolute;
+  z-index: 10;
+  font-size: 20px;
+  font-weight: 700;
+  color: #42567A;
+  white-space: nowrap;
+  top: -10%;
+  left: 64%;
+}
+/* НИЖНЯЯ ПАНЕЛЬ */
+.alt-historical-dates__controls {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  z-index: 0;
+  padding-left: 350px;
+  top: 697px;
+}
+.alt-historical-dates__pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 58px;
+  margin-left: 50px;
+}
+.alt-historical-dates__page-count {
+  font-size: 14px;
+  margin-left: 5px;
+  color: #282828;
+  letter-spacing: 1px;
+}
+.alt-historical-dates__page-arrows {
+  display: flex;
+  gap: 12px;
+}
+.alt-historical-dates__arrow-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #E2E8F0;
+  border-radius: 50%;
+  background: #FFF0;
+  cursor: pointer;
+  font-size: 18px;
+  color: #282828;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &:hover:not(:disabled) {
+    border-color: #5B6CFF;
+    color: #5B6CFF;
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+.alt-historical-dates__timeline-track {
+  position: relative;
+  width: 90%;
+  padding-bottom: 50px;
+  &::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -593px;
+    width: 657px;
+    background: #F7FAFC;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -413px;
+    width: 373px;
+    background: #F7FAFC;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+}
+.alt-historical-dates__swiper {
+  padding-bottom: 50px;
+  overflow: visible !important;
+  margin-left: 160px;
+  right: 60px;
+}
+.alt-historical-dates__slide {
+  width: 300px !important;
+  flex-shrink: 0;
+  padding-right: 20px;
+  &:last-child {
+    border-right: none;
+  }
+}
+.alt-slide-year {
+  font-size: 20px;
+  font-weight: 700;
+  color: #5B6CFF;
+  margin-bottom: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+}
+.alt-slide-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2D3748;
+  margin-bottom: 4px;
+}
+.alt-slide-desc {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #4A5568;
+}
+.alt-swiper-controls {
+  position: absolute;
+  top: 55%;
+  left: 385px;
+  right: 175px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  &--visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.alt-swiper-prev,
+.alt-swiper-next {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #E2E8F0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 18px;
+  color: #005DFF;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  &:hover:not(:disabled) {
+    border-color: #5B6CFF;
+    color: #5B6CFF;
+    transform: scale(1.05);
+  }
+  &:disabled {
+    opacity: 0;
+    cursor: not-allowed;
+  }
+}
+
+/*МОБИЛЬНАЯ ВЕРСИЯ (до 768px)  */
+@media (max-width: 768px) {
+  .alt-historical-dates__container {
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px;
+    box-sizing: border-box;
+  }
+  .alt-historical-dates__orbit-ring,
+  .alt-historical-dates__category-label,
+  .alt-lines {
+    display: none !important;
+  }
+  .alt-historical-dates__topbar {
+    padding: 0;
+    margin-bottom: 32px;
+  }
+  .alt-historical-dates__heading {
+    font-size: 28px;
+    margin: 0;
+    padding-left: 0px;
+    width: 200px;
+    &::before {
+      display: none;
+    }
+  }
+  .alt-historical-dates__stage {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-grow: 0;
+    height: 200px;
+    margin-top: 56px;
+    &::after {
+      margin-top: 57px;
+    }
+  }
+  .alt-historical-dates__year-display {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0 0 24px;
+    transform: none;
+    gap: 16px;
+    .alt-historical-dates__year-start,
+    .alt-historical-dates__year-end {
+      font-size: 72px;
+    }
+  }
+  .alt-historical-dates__controls {
+    position: relative;
+    bottom: auto;
+    top: auto;
+    padding: 0;
+    margin-top: 125px;
+    padding-bottom: 20px;
+  }
+  .alt-historical-dates__pagination {
+    align-items: left;
+    margin: 50px 0 24px 0;
+  }
+  .alt-historical-dates__page-count {
+    margin-left: 0;
+    font-size: 16px;
+    color: #4A5568;
+  }
+  .alt-historical-dates__page-arrows {
+    gap: 16px;
+  }
+  .alt-historical-dates__arrow-btn {
+    width: 40px;
+    height: 40px;
+    background: #FFF;
+    border: 1px solid #CBD5E0;
+  }
+  .alt-historical-dates__timeline-track {
+    width: 100%;
+    margin-top: -300px;
+    &::before, &::after { display: none; }
+  }
+  .alt-historical-dates__swiper {
+    margin: 0;
+    padding-bottom: 30px;
+    right: 0;
+  }
+  .alt-historical-dates__slide {
+    width: 55vw !important;
+    padding-right: 16px;
+    border-right: none;
+  }
+}

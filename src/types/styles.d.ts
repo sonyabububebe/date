@@ -1,4 +1,3 @@
-// Объявление типов для CSS файлов
 declare module "*.css" {
   const content: { [className: string]: string };
   export default content;
@@ -9,7 +8,6 @@ declare module "*.scss" {
   export default content;
 }
 
-// Объявления для Swiper CSS модулей
 declare module "swiper/css" {}
 declare module "swiper/css/free-mode" {}
 declare module "swiper/css/navigation" {}

@@ -1,7 +1,6 @@
 // Подключение шрифтов (если не подключены глобально)
 // @import url('https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap');
-
-.historical-dates {
+.alt-historical-dates {
   width: 100%;
   min-height: 100vh;
   background-color: #F7FAFC;
@@ -9,8 +8,7 @@
   overflow: hidden;
   position: relative;
 }
-
-.historical-dates__wrapper {
+.alt-historical-dates__container {
   max-width: 1920px;
   margin: 0 auto;
   position: relative;
@@ -19,13 +17,12 @@
   flex-direction: column;
 }
 /* ================= ЛИНИИ НА ЗАДНЕМ ПЛАНЕ ================= */
-.lines {
+.alt-lines {
   position: absolute;
   width: 80%;
   height: 100%;
 }
-
-.left-vertical-line{
+.alt-left-vertical-line{
   &::before {
     content: '';
     position: absolute;
@@ -36,7 +33,7 @@
     background: rgba(61, 61, 61, 0.12);
   }
 }
-.middle-vertical-line{
+.alt-middle-vertical-line{
   &::before {
     content: '';
     position: absolute;
@@ -47,7 +44,7 @@
     z-index: 1;
   }
 }
-.right-vertical-line{
+.alt-right-vertical-line{
   &::before {
     content: '';
     position: absolute;
@@ -58,7 +55,7 @@
     z-index: 10;
   }
 }
-.horizontal-line{
+.alt-horizontal-line{
   &::before {
     content: '';
     position: absolute;
@@ -69,14 +66,12 @@
     background: rgba(61, 61, 61, 0.12);
   }
 }
-
 /* ================= ЗАГОЛОВОК "Исторические даты" ================= */
-.historical-dates__header {
+.alt-historical-dates__topbar {
   padding: 0px 0 0 322px;
   z-index: 1;
 }
-
-.historical-dates__main-title {
+.alt-historical-dates__heading {
   font-size: 56px;
   font-weight: 700;
   color: #42567A;;
@@ -85,7 +80,6 @@
   padding-left: 78px;
   width: 400px;
   line-height: 120%;
-
   &::before {
     content: '';
     position: absolute;
@@ -96,18 +90,16 @@
     background: linear-gradient(180deg, #5B6CFF 0%, #FF6BAF 100%);
   }
 }
-
 /* ================= ГЛАВНАЯ СЦЕНА (Центр) ================= */
-.historical-dates__main-stage {
+.alt-historical-dates__stage {
   position: relative;
   flex-grow: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-
 /* --- СЛОЙ 1: ОГРОМНЫЕ ГОДА (Фон) --- */
-.historical-dates__big-years {
+.alt-historical-dates__year-display {
   position: absolute;
   top: 22%;
   margin-left: 1100px;
@@ -118,27 +110,19 @@
   gap: 85px;
   pointer-events: none;
 }
-
-.historical-dates__year-start,
-.historical-dates__year-end {
+.alt-historical-dates__year-start,
+.alt-historical-dates__year-end {
   font-family: 'PT Sans', sans-serif;
   font-size: 200px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -2px;
 }
-
-.historical-dates__year-start { color: #5B6CFF; }
-.historical-dates__year-end { color: #FF6BAF; }
-
-.historical-dates__year-sep {
-  font-size: 60px;
-  color: #CBD5E0;
-  margin-top: -20px;
-}
+.alt-historical-dates__year-start { color: #5B6CFF; }
+.alt-historical-dates__year-end { color: #FF6BAF; }
 
 /* --- СЛОЙ 2: КРУГ С ТОЧКАМИ --- */
-.historical-dates__circle-container {
+.alt-historical-dates__orbit-ring {
   position: absolute;
   left: 772px;
   width: 530px;
@@ -146,22 +130,19 @@
   z-index: 2;
   top: -85px;
 }
-
-.historical-dates__circle {
+.alt-historical-dates__orbit-track {
   width: 100%;
   height: 100%;
   border: 1px solid #D0D5E0;
   border-radius: 50%;
   position: relative;
 }
-
-.historical-dates__dot-wrapper {
+.alt-historical-dates__orbit-node {
   position: absolute;
   cursor: pointer;
   transform: translate(-50%, -50%);
 }
-
-.historical-dates__dot {
+.alt-historical-dates__orbit-dot {
   position: absolute;
   width: 8px;
   height: 8px;
@@ -170,13 +151,11 @@
   transform: translate(-50%, -50%);
   cursor: pointer;
   transition: opacity 0.2s ease;
-
   &:hover {
     background-color: #5B6CFF;
   }
 }
-
-.historical-dates__hover-circle {
+.alt-historical-dates__orbit-badge {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -189,17 +168,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: scaleIn 0.3s ease;
+  animation: alt-scaleIn 0.3s ease;
   z-index: 10;
 }
-
-.historical-dates__hover-number {
+.alt-historical-dates__orbit-badge-text {
   font-size: 16px;
   font-weight: 700;
   color: #42567A;
 }
-
-@keyframes scaleIn {
+@keyframes alt-scaleIn {
   from {
     transform: translate(-50%, -50%) scale(0.8);
     opacity: 0;
@@ -209,35 +186,8 @@
     opacity: 1;
   }
 }
-
 /* --- СЛОЙ 3: ФИКСИРОВАННЫЙ ИНДИКАТОР (Активная точка) --- */
-.historical-dates__active-indicator-wrapper {
-  position: absolute;
-  top: 22%;
-  right: 28%;
-  z-index: 10;
-}
-
-.historical-dates__active-circle {
-  width: 56px;
-  height: 56px;
-  background-color: #FFFFFF;
-  border: 2px solid #5B6CFF;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(91, 108, 255, 0.2);
-}
-
-.historical-dates__active-number {
-  font-size: 16px;
-  font-weight: 700;
-  color: #5B6CFF;
-}
-
-/* --- СЛОЙ 4: ЗАГОЛОВОК КАТЕГОРИИ --- */
-.historical-dates__category-title {
+.alt-historical-dates__category-label {
   position: absolute;
   z-index: 10;
   font-size: 20px;
@@ -247,9 +197,8 @@
   top: -10%;
   left: 64%;
 }
-
 /* ================= НИЖНЯЯ ПАНЕЛЬ ================= */
-.historical-dates__bottom-panel {
+.alt-historical-dates__controls {
   position: absolute;
   bottom: 40px;
   left: 0;
@@ -258,8 +207,7 @@
   padding-left: 350px;
   top: 697px;
 }
-
-.historical-dates__nav-row {
+.alt-historical-dates__pagination {
   display: flex;
   flex-direction: column;
   align-items: start;
@@ -267,20 +215,17 @@
   margin-bottom: 58px;
   margin-left: 50px;
 }
-
-.historical-dates__counter {
+.alt-historical-dates__page-count {
   font-size: 14px;
   margin-left: 5px;
   color: #282828;
   letter-spacing: 1px;
 }
-
-.historical-dates__arrows {
+.alt-historical-dates__page-arrows {
   display: flex;
   gap: 12px;
 }
-
-.historical-dates__arrow {
+.alt-historical-dates__arrow-btn {
   width: 48px;
   height: 48px;
   border: 1px solid #E2E8F0;
@@ -293,26 +238,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   &:hover:not(:disabled) {
     border-color: #5B6CFF;
     color: #5B6CFF;
   }
-
   &:disabled {
     opacity: 0.3;
     cursor: not-allowed;
   }
 }
-
 /* Слайдер */
-
-
-.historical-dates__swiper-wrapper {
+.alt-historical-dates__timeline-track {
   position: relative;
   width: 90%;
   padding-bottom: 50px;
-
   &::before{
     content: '';
     position: absolute;
@@ -325,7 +264,6 @@
     pointer-events: none;
     transition: opacity 0.3s ease;
   }
-
   &::after {
     content: '';
     position: absolute;
@@ -339,47 +277,40 @@
     transition: opacity 0.3s ease;
   }
 }
-
-.historical-dates__swiper {
+.alt-historical-dates__swiper {
   padding-bottom: 50px;
   overflow: visible !important;
   margin-left: 160px;
   right: 60px;
 }
-
-.historical-dates__slide {
+.alt-historical-dates__slide {
   width: 300px !important;
   flex-shrink: 0;
   padding-right: 20px;
-
   &:last-child {
     border-right: none;
   }
 }
-
-.slide-year {
+.alt-slide-year {
   font-size: 20px;
   font-weight: 700;
   color: #5B6CFF;
   margin-bottom: 8px;
   font-family: 'Bebas Neue', sans-serif;
 }
-
-.slide-date {
+.alt-slide-date {
   font-size: 14px;
   font-weight: 700;
   color: #2D3748;
   margin-bottom: 4px;
 }
-
-.slide-desc {
+.alt-slide-desc {
   font-size: 16px;
   line-height: 1.4;
   color: #4A5568;
 }
-
 // Кастомные стрелки слайдера
-.swiper-nav-custom {
+.alt-swiper-controls {
   position: absolute;
   top: 55%;
   left: 385px;
@@ -391,19 +322,16 @@
   padding: 0 15px;
   z-index: 5;
   pointer-events: none;
-
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
-
   &--visible {
     opacity: 1;
     visibility: visible;
   }
 }
-
-.swiper-btn-prev,
-.swiper-btn-next {
+.alt-swiper-prev,
+.alt-swiper-next {
   pointer-events: auto;
   width: 44px;
   height: 44px;
@@ -419,25 +347,20 @@
   justify-content: center;
   transition: all 0.2s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-
   &:hover:not(:disabled) {
     border-color: #5B6CFF;
     color: #5B6CFF;
     transform: scale(1.05);
   }
-
   &:disabled {
     opacity: 0;
     cursor: not-allowed;
   }
 }
 
-
-
-
 /* ================= МОБИЛЬНАЯ ВЕРСИЯ (до 768px) ================= */
 @media (max-width: 768px) {
-  .historical-dates__wrapper {
+  .alt-historical-dates__container {
     height: auto;
     min-height: 100vh;
     display: flex;
@@ -445,21 +368,16 @@
     padding: 24px 20px;
     box-sizing: border-box;
   }
-
-  /* Скрываем десктопный круг и индикатор */
-  .historical-dates__circle-container,
-  .historical-dates__active-indicator-wrapper,
-  .historical-dates__category-title,
-  .lines {
+  .alt-historical-dates__orbit-ring,
+  .alt-historical-dates__category-label,
+  .alt-lines {
     display: none !important;
   }
-
-  /* Заголовок */
-  .historical-dates__header {
+  .alt-historical-dates__topbar {
     padding: 0;
     margin-bottom: 32px;
   }
-  .historical-dates__main-title {
+  .alt-historical-dates__heading {
     font-size: 28px;
     margin: 0;
     padding-left: 0px;
@@ -468,9 +386,7 @@
       display: none;
     }
   }
-
-  /* Главная сцена: годы + линия + контент */
-  .historical-dates__main-stage {
+  .alt-historical-dates__stage {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -481,38 +397,19 @@
       margin-top: 57px;
     }
   }
-
-  /* Годы сверху */
-  .historical-dates__big-years {
+  .alt-historical-dates__year-display {
     position: relative;
     top: auto;
     left: auto;
     margin: 0 0 24px;
     transform: none;
     gap: 16px;
-
-    .historical-dates__year-start,
-    .historical-dates__year-end {
-      font-size: 72px; /* Адаптивный размер для мобильных */
-    }
-    .historical-dates__year-sep {
-      font-size: 32px;
-      margin-top: -8px;
+    .alt-historical-dates__year-start,
+    .alt-historical-dates__year-end {
+      font-size: 72px;
     }
   }
-
-  /* Разделительная линия (как на макете) */
-  .historical-dates__main-stage::after {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 1px;
-    background: #E2E8F0;
-    margin-bottom: 32px;
-  }
-
-  /* Нижняя панель: навигация + слайдер */
-  .historical-dates__bottom-panel {
+  .alt-historical-dates__controls {
     position: relative;
     bottom: auto;
     top: auto;
@@ -520,63 +417,37 @@
     margin-top: 125px;
     padding-bottom: 20px;
   }
-
-  /* Ряд с счетчиком и стрелками */
-  .historical-dates__nav-row {
+  .alt-historical-dates__pagination {
     align-items: left;
     margin: 50px 0 24px 0;
   }
-  .historical-dates__counter {
+  .alt-historical-dates__page-count {
     margin-left: 0;
     font-size: 16px;
     color: #4A5568;
   }
-  .historical-dates__arrows {
+  .alt-historical-dates__page-arrows {
     gap: 16px;
   }
-  .historical-dates__arrow {
+  .alt-historical-dates__arrow-btn {
     width: 40px;
     height: 40px;
     background: #FFF;
     border: 1px solid #CBD5E0;
   }
-
-  /* Слайдер событий */
-  .historical-dates__swiper-wrapper {
+  .alt-historical-dates__timeline-track {
     width: 100%;
     margin-top: -300px;
     &::before, &::after { display: none; }
   }
-  .historical-dates__swiper {
+  .alt-historical-dates__swiper {
     margin: 0;
     padding-bottom: 30px;
     right: 0;
   }
-  .historical-dates__slide {
+  .alt-historical-dates__slide {
     width: 55vw !important;
     padding-right: 16px;
     border-right: none;
-  }
-
-  /* Пагинация (точки) */
-  .swiper-pagination {
-    bottom: 0 !important;
-    left: 0 !important;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-  }
-  .swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
-    background: #CBD5E0;
-    opacity: 1;
-    transition: all 0.3s;
-    &-active {
-      background: #4A5568;
-      width: 24px;
-      border-radius: 4px;
-    }
   }
 }

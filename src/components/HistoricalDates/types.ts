@@ -1,16 +1,16 @@
 export interface Event {
-  year: number; // Год события (для заголовка слайда)
-  date?: string; // Точная дата (опционально)
-  description: string; // Описание
+  year: number;
+  date?: string;
+  description: string;
 }
 
 export interface TimePeriod {
-  id: number; // Уникальный ID (от 1 до 6)
+  id: number;
   rotate: number;
-  title: string; // Название категории (Наука, Кино и т.д.)
-  startYear: number; // Начало диапазона
-  endYear: number; // Конец диапазона
-  events: Event[]; // События внутри этого периода
+  title: string;
+  startYear: number;
+  endYear: number;
+  events: Event[];
 }
 
 export interface HistoricalDatesProps {

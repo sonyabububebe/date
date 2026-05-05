@@ -1,13 +1,12 @@
 import React from "react";
-import HistoricalDates from "./components/HistoricalDates/HistoricalDates";
+import HistoricalDates from "./components/HistoricalDates/HistoricalDatesAlt";
 import { TimePeriod } from "./components/HistoricalDates/types";
 
-// Данные согласно скринам и логике ТЗ
 const timePeriods: TimePeriod[] = [
   {
     id: 1,
     rotate: 0,
-    title: "Спорт", // Придуманная категория для 1-й страницы
+    title: "Спорт",
     startYear: 1980,
     endYear: 1986,
     events: [
@@ -23,7 +22,7 @@ const timePeriods: TimePeriod[] = [
       },
       {
         year: 1984,
-        date: "",
+        date: "1 апреля",
         description: "Олимпиада в Лос-Анджелесе (бойкот СССР)",
       },
     ],
@@ -86,7 +85,7 @@ const timePeriods: TimePeriod[] = [
   {
     id: 4,
     rotate: 3,
-    title: "Искусство", // Вадим говорил "без заголовка", но для структуры оставим, можно скрыть в верстке если надо
+    title: "Искусство",
     startYear: 1999,
     endYear: 2004,
     events: [
@@ -111,7 +110,7 @@ const timePeriods: TimePeriod[] = [
   {
     id: 5,
     rotate: 4,
-    title: "Технологии", // Придуманная категория для 5-й страницы (между 2004 и 2015)
+    title: "Технологии",
     startYear: 2005,
     endYear: 2010,
     events: [
@@ -147,7 +146,7 @@ const timePeriods: TimePeriod[] = [
         year: 2018,
         description:
           "Старт космического аппарата Solar Orbiter для изучения Солнца",
-      }, // Дорисовал описание
+      },
     ],
   },
 ];
